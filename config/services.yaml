@@ -1,0 +1,10 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            string $uploadDir: '%kernel.project_dir%/public/uploads/rooms'
+            string $demoDir: '%kernel.project_dir%/demo/images'
+    App\:
+        resource: '../src/'
+        exclude: ['../src/Entity/', '../src/Enum/', '../src/Kernel.php']

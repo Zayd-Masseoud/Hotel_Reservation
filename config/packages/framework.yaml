@@ -1,0 +1,19 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    default_locale: fr
+    http_method_override: false
+    handle_all_throwables: true
+    csrf_protection: true          # jeton anti-CSRF sur tous les formulaires
+    session:
+        cookie_httponly: true      # cookie illisible par JavaScript
+        cookie_samesite: lax       # cookie non envoyé par les POST d'un autre site
+        cookie_secure: auto
+    form: true
+    validation: { email_validation_mode: html5 }
+    translator: { default_path: '%kernel.project_dir%/translations' }
+    php_errors: { log: true }
+
+when@test:
+    framework:
+        test: true
+        session: { storage_factory_id: session.storage.factory.mock_file }

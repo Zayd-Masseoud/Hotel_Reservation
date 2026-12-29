@@ -1,0 +1,11 @@
+:root { --brand: #14506b; --brand-dark: #0d3a4f; }
+.bg-brand { background: var(--brand); }
+.btn-brand { background: var(--brand); color: #fff; }
+.btn-brand:hover, .btn-brand:focus { background: var(--brand-dark); color: #fff; }
+.navbar .nav-link { color: #fff; }
+.room-img { height: 200px; object-fit: cover; }
+.thumb { width: 72px; height: 48px; object-fit: cover; border-radius: 4px; }
+.form-narrow { max-width: 560px; margin: 0 auto; }
+.search .mb-3 { margin-bottom: 0 !important; }
+.search .form-label { white-space: nowrap; font-size: .875rem; margin-bottom: .25rem; }
+progress { width: 100%; height: 10px; accent-color: var(--brand); }
