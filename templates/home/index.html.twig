@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<h1 class="mb-1">Réservez votre chambre</h1>
+<p class="text-secondary">Choisissez vos dates pour voir uniquement les chambres libres.</p>
+{{ form_start(form, {attr: {class: 'card card-body mb-4', novalidate: 'novalidate'}}) }}
+<div class="row g-2 align-items-end search">
+    <div class="col-6 col-lg-2">{{ form_row(form.start) }}</div>
+    <div class="col-6 col-lg-2">{{ form_row(form.end) }}</div>
+    <div class="col-6 col-lg-2">{{ form_row(form.category) }}</div>
+    <div class="col-6 col-lg-1">{{ form_row(form.guests) }}</div>
+    <div class="col-6 col-lg-1">{{ form_row(form.maxPrice) }}</div>
+    <div class="col-6 col-lg-1">{{ form_row(form.q) }}</div>
+    <div class="col-12 col-lg-3 d-flex gap-2"><button class="btn btn-brand flex-fill">Rechercher</button><a class="btn btn-outline-secondary" href="{{ path('app_home') }}">Effacer</a></div>
+</div>
+{{ form_end(form) }}
+<p>{{ rooms|length }} chambre{{ rooms|length > 1 ? 's' }}</p>
+<div class="row g-4">
+{% for room in rooms %}
+    <div class="col-sm-6 col-lg-4">
+        <div class="card h-100">
+            <img class="card-img-top room-img" src="{{ asset('uploads/rooms/' ~ room.image) }}" alt="{{ room.title }}">
+            <div class="card-body d-flex flex-column">
+                <div class="text-secondary small">{{ room.category.name }}, {{ room.capacity }} pers. max</div>
+                <h2 class="h5">{{ room.title }}</h2>
+                <p>{{ room.description|slice(0, 90) }}{{ room.description|length > 90 ? '…' }}</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                    <strong>{{ room.pricePerNight }} TND / nuit</strong>
+                    <a class="btn btn-brand btn-sm" href="{{ path('app_room', {id: room.id}) }}">Voir</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <p class="col-12">Aucune chambre ne correspond. Essayez d'autres dates ou un prix plus élevé.</p>
+{% endfor %}
+</div>
+{% endblock %}

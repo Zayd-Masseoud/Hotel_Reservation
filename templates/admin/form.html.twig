@@ -1,0 +1,8 @@
+{% extends 'admin/base.html.twig' %}
+{% block body %}
+<div class="form-narrow"><h1>{{ title }}</h1>
+{% if image|default %}<img class="img-fluid rounded mb-3" src="{{ asset('uploads/rooms/' ~ image) }}" alt="Photo actuelle">{% endif %}
+{{ form_start(form) }}{{ form_errors(form) }}{{ form_widget(form) }}
+<button class="btn btn-brand">Enregistrer</button> <a class="btn btn-outline-secondary" href="{{ path(back) }}">Retour</a>
+{{ form_end(form) }}</div>
+{% endblock %}

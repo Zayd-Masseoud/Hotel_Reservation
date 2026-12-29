@@ -1,0 +1,14 @@
+{% extends 'admin/base.html.twig' %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center"><h1>Réservations</h1><a class="btn btn-brand" href="{{ path('admin_reservation_new') }}">Ajouter</a></div>
+<div class="my-3"><a class="btn btn-sm btn-{{ current ? 'outline-' }}secondary" href="{{ path('admin_reservation_index') }}">Toutes</a>
+{% for s in statuses %}<a class="btn btn-sm btn-{{ current == s ? '' : 'outline-' }}secondary" href="{{ path('admin_reservation_index', {statut: s.value}) }}">{{ s.label }}</a> {% endfor %}</div>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Client</th><th>Chambre</th><th>Arrivée</th><th>Départ</th><th>Total</th><th>Statut</th><th></th></tr></thead><tbody>
+{% for r in reservations %}<tr><td>{{ r.client.fullName }}</td><td>{{ r.room.title }}</td><td>{{ r.startDate|date('d/m/Y') }}</td><td>{{ r.endDate|date('d/m/Y') }}</td><td>{{ r.totalPrice }} TND</td><td><span class="badge text-bg-{{ r.status.color }}">{{ r.status.label }}</span></td><td class="text-end text-nowrap">
+{% if r.status.value != 'confirmed' %}{{ include('_post.html.twig', {url: path('admin_reservation_status', {id: r.id, status: 'confirmed'}), label: 'Confirmer', color: 'success'}, with_context: false) }}{% endif %}
+{% if r.status.value != 'cancelled' %}{{ include('_post.html.twig', {url: path('admin_reservation_status', {id: r.id, status: 'cancelled'}), label: 'Annuler', color: 'outline-warning text-dark'}, with_context: false) }}{% endif %}
+<a class="btn btn-sm btn-outline-secondary" href="{{ path('admin_reservation_edit', {id: r.id}) }}">Modifier</a>
+{{ include('_post.html.twig', {url: path('admin_reservation_delete', {id: r.id}), label: 'Supprimer', color: 'outline-danger', confirm: 'Supprimer définitivement ?'}) }}</td></tr>
+{% else %}<tr><td colspan="7">Aucune réservation.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

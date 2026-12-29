@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mes réservations{% endblock %}
+{% block body %}
+<h1>Mes réservations</h1>
+{% if reservations is empty %}<p>Vous n'avez pas encore de réservation. <a href="{{ path('app_home') }}">Voir les chambres</a></p>{% else %}
+<div class="table-responsive"><table class="table align-middle">
+<thead><tr><th>Chambre</th><th>Arrivée</th><th>Départ</th><th>Nuits</th><th>Pers.</th><th>Total</th><th>Statut</th><th></th></tr></thead>
+<tbody>{% for r in reservations %}<tr>
+    <td>{{ r.room.title }}</td><td>{{ r.startDate|date('d/m/Y') }}</td><td>{{ r.endDate|date('d/m/Y') }}</td><td>{{ r.nights }}</td><td>{{ r.guests }}</td>
+    <td>{{ r.totalPrice }} TND</td><td><span class="badge text-bg-{{ r.status.color }}">{{ r.status.label }}</span></td>
+    <td>{% if r.cancellable %}{{ include('_post.html.twig', {url: path('app_reservation_cancel', {id: r.id}), label: 'Annuler', color: 'outline-danger', confirm: 'Annuler cette réservation ?'}) }}{% endif %}</td>
+</tr>{% endfor %}</tbody></table></div>{% endif %}
+{% endblock %}

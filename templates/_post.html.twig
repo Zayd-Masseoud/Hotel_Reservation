@@ -1,0 +1,5 @@
+{# Bouton d'action en POST avec jeton CSRF #}
+<form method="post" action="{{ url }}" class="d-inline"{% if confirm is defined %} data-confirm="{{ confirm }}"{% endif %}>
+    <input type="hidden" name="_token" value="{{ csrf_token('action') }}">
+    <button class="btn btn-sm btn-{{ color }}">{{ label }}</button>
+</form>

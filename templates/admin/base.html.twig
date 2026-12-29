@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+{% block title %}Administration{% endblock %}
+{% block subnav %}
+<ul class="nav nav-tabs mb-4">
+{% for route, label in {admin_dashboard: 'Tableau de bord', admin_room_index: 'Chambres', admin_category_index: 'Catégories', admin_reservation_index: 'Réservations', admin_client_index: 'Clients'} %}
+    <li class="nav-item"><a class="nav-link{{ app.current_route starts with route|replace({_index: ''}) ? ' active' }}" href="{{ path(route) }}">{{ label }}</a></li>
+{% endfor %}
+</ul>
+{% endblock %}

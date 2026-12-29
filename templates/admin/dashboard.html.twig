@@ -1,0 +1,21 @@
+{% extends 'admin/base.html.twig' %}
+{% block body %}
+<h1>Tableau de bord</h1>
+<div class="row g-3 mb-4">
+{% for label, value in {'Chambres': roomCount, 'Clients': clientCount, 'Réservations': reservationCount, "Chiffre d'affaires confirmé": revenue|number_format(0, ',', ' ') ~ ' TND'} %}
+    <div class="col-6 col-lg-3"><div class="card card-body h-100"><div class="text-secondary">{{ label }}</div><div class="fs-3 fw-bold">{{ value }}</div></div></div>
+{% endfor %}
+</div>
+<div class="row g-4 mb-4">
+    <div class="col-lg-6"><div class="card card-body h-100"><h2 class="h5">Réservations par statut</h2>
+        {% for label, n in byStatus %}<label class="d-flex justify-content-between mt-2"><span>{{ label }}</span><span>{{ n }}</span></label><progress max="{{ max(reservationCount, 1) }}" value="{{ n }}"></progress>{% endfor %}
+    </div></div>
+    <div class="col-lg-6"><div class="card card-body h-100"><h2 class="h5">Chambres les plus réservées</h2>
+        {% for r in topRooms %}<label class="d-flex justify-content-between mt-2"><span>{{ r.title }}</span><span>{{ r.total }}</span></label><progress max="{{ topRooms[0].total }}" value="{{ r.total }}"></progress>{% else %}<p>Aucune réservation.</p>{% endfor %}
+    </div></div>
+</div>
+<h2 class="h5">Dernières réservations</h2>
+<div class="table-responsive"><table class="table"><thead><tr><th>Client</th><th>Chambre</th><th>Arrivée</th><th>Total</th><th>Statut</th></tr></thead><tbody>
+{% for r in latest %}<tr><td>{{ r.client.fullName }}</td><td>{{ r.room.title }}</td><td>{{ r.startDate|date('d/m/Y') }}</td><td>{{ r.totalPrice }} TND</td><td><span class="badge text-bg-{{ r.status.color }}">{{ r.status.label }}</span></td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
